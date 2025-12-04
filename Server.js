@@ -8,10 +8,15 @@ app.use(cors());
 app.use(express.json());
 
 // DB connection
-mongoose
-  .connect(process.env.MONGO_URL)
-  .then(() => console.log("MongoDB Connected"))
-  .catch(err => console.log(err))
+const connectDB = async () => {
+  try {
+    const conn = await mongoose.connect(process.env.MONGO_URL);
+    console.log("MongoDB connected: " + conn.connection.name);
+  } catch (err) {
+    console.error("MongoDB connection error: " + err.message);
+  }
+};
+connectDB();
 
 // Schema
 const eventSchema = new mongoose.Schema({
