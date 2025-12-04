@@ -9,9 +9,9 @@ app.use(express.json());
 
 // DB connection
 mongoose
-  .connect("mongodb://127.0.0.1:27017/eventdatab")
+  .connect(process.env.MONGO_URL)
   .then(() => console.log("MongoDB Connected"))
-  .catch(err => console.log(err));
+  .catch(err => console.log(err))
 
 // Schema
 const eventSchema = new mongoose.Schema({
